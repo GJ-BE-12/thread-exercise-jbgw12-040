@@ -40,4 +40,9 @@ public class Counter {
             log.debug("name:{},count:{}",Thread.currentThread().getName(),count);
         }while (count<countMaxSize);
     }
+
+    public static void main(String[] args) {
+        Counter counter = new Counter(10);
+        counter.run();
+    }
 }
