@@ -16,19 +16,20 @@ import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
 //TODO#1 Runnable interface을 implements(구현) 합니다.
-public class CounterHandler {
+public class CounterHandler implements Runnable{
     private final long countMaxSize;
 
     private long count;
 
     public CounterHandler(long countMaxSize) {
         //TODO#2 countMaxSize <=0 이면 IllegalArgumentException()이 발생 합니다.
-
+        if(countMaxSize <= 0){
+            throw new IllegalArgumentException("countMaxsize cannot be less than zero");
+        }
 
         this.countMaxSize = countMaxSize;
         this.count=0l;
     }
-
     @Override
     public void run() {
         /* TODO#3 run method를 구현 합니다.
@@ -36,8 +37,14 @@ public class CounterHandler {
              - count 1 ~ 10 까지 출력 됩니다.
             ex) thread:my-thread,count:1 ....
          */
-
         do {
+            try{
+                Thread.sleep(1000);
+            }catch(InterruptedException e){
+                System.out.println("Interrupted");
+            }
+            count++;
+            log.debug("{}, {}",Thread.currentThread().getName(), count);
 
         }while (count<countMaxSize);
     }
