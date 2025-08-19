@@ -18,17 +18,24 @@ import java.util.Objects;
 
 @Slf4j
 //TODO#1 CounterThread는 Thread를 상속 합니다.
-public class CounterThread {
+public class CounterThread extends Thread{
     private final long countMaxSize;
 
     private long count;
 
     public CounterThread(String name, long countMaxSize) {
         //TODO#2 name <-- null 이거나 공백 문자열이면 IllegalArgumentException이 발생 합니다.
+        if(name == null){
+            throw new IllegalArgumentException("name cannot be null");
+        }
 
+        if(name.isEmpty()){
+            throw new IllegalArgumentException("name's length cannot be empty");
+        }
         //TODO#3 countMaxSize <=0 이면 IllegalArgumentException이 발생 합니다.
-
-
+        if(countMaxSize <= 0){
+            throw new IllegalArgumentException("countMaxSize cannot be less than zero");
+        }
         this.setName(name);
         this.countMaxSize = countMaxSize;
         this.count = 0;
@@ -42,11 +49,22 @@ public class CounterThread {
             - Thread.sleep(1000)을 사용하세요.
             ex) thread:my-thread, count:1
             - count : 1~10 까지 출력 됩니다.
-            - thread name : this.getName()<- 호출, CounterThread 가 Thread를 extends 하고 있음.
+            - thread name : this.getName()<- 호출, CounterThread 가 Thread를 extends 하고 있음
          */
-
         do {
+            try{
+                Thread.sleep(1000);
+            }catch(InterruptedException e){
+                System.out.println("interrupted");
+            }
+            count++;
+          log.debug("thread:{}, count:{}", this.getName(), count);
 
         }while (count<countMaxSize);
+    }
+
+    public static void main(String[] args) {
+        CounterThread counter = new CounterThread("my-thread",10);
+        counter.start();
     }
 }
