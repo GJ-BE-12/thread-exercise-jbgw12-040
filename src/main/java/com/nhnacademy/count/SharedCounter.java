@@ -28,7 +28,8 @@ public class SharedCounter {
         }
         this.count = count;
         //TODO#1-1 semaphore를 생성 합니다.( 동시에 하나의 Thread만 접근할 수 있습니다. ), permits prameter를 확인하세요.
-        semaphore = new Semaphore(1,true); //주어진 permits가 스레드의 허가 수를 관리 함
+        semaphore = new Semaphore(1); //주어진 permits가 스레드의 허가 수를 관리 함
+        //fair true 시 -> fcfs ==> 형태로 진행 -> 먼저 서비스 요청한게 먼저 서비스 됨.
     }
 
     public long getCount(){
@@ -40,9 +41,12 @@ public class SharedCounter {
          */
         try{
             semaphore.acquire(); //허가권은 습득 함 -> 임계 영역 안에서 한번에 하나의 스레드만 작업 수행
-        }catch(InterruptedException e) {}
-        semaphore.release();//퍼미션 반납 임계영역의 끝
-        return count;
+            return count;
+        }catch(Exception e) {
+            throw new RuntimeException(e);
+        }finally {
+            semaphore.release();//퍼미션 반납 임계영역의 끝
+        }
     }
 
     public long increaseAndGet(){
@@ -52,9 +56,12 @@ public class SharedCounter {
         try{
             semaphore.acquire();
             count=count+1;
-        }catch(InterruptedException e) {}
-        semaphore.release();
-        return count;
+            return count;
+        }catch(Exception e) {
+            throw new RuntimeException(e);
+        }finally{
+            semaphore.release();
+        }
     }
 
     public long decreaseAndGet(){
@@ -64,8 +71,11 @@ public class SharedCounter {
         try{
             semaphore.acquire();
             count = count-1;
-        }catch(InterruptedException e){}
-        semaphore.release();
-        return count;
+            return count;
+        }catch(InterruptedException e){
+            throw new RuntimeException(e);
+        }finally{
+            semaphore.release();
+        }
     }
 }
