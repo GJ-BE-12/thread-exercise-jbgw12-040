@@ -54,7 +54,7 @@ public class App
 
         //TODO#6 main thread가 실행 후 10초 후 threadA, threadB 종료될 수 있도록 interrupt 발생 시킵니다.
         try {
-            Thread.sleep(10000);
+            Thread.sleep(3000);
             threadA.interrupt();
             threadB.interrupt();
             threadC.interrupt();
@@ -78,3 +78,6 @@ public class App
 
     }
 }
+
+//Starvation -> 특정 프로세스의 우선순위가 밀려 원하는 자원을 영원히 할당받지 못하는 상태.
+// => 프로세스의 우선순위를 대기시간이 긴 프로세스에게 우선순위를 부여해 해결. 혹은 요청 순서대로 처리.
