@@ -24,7 +24,7 @@ public class App {
 
         // TODO#1 Thread-1 가 resource1의 접근 권한을 획득하기 위해 대기 합니다.
         Thread thread1 = new Thread(() -> {
-            synchronized (resource1) {
+            synchronized (resource1) { //thread-1 은 resource1을 접근하기 위해 대기 상태.
                 log.debug("{}: locked resource 1", Thread.currentThread().getName());
 
                 try {
@@ -46,13 +46,13 @@ public class App {
                 } catch (InterruptedException e) {
                     log.debug(e.getMessage());
                 }
-
                 synchronized (resource2) {
                     log.debug("{}: locked resource 2", Thread.currentThread().getName());
                 }
             }
         });
         thread2.setName("Thread-2");
+        // 현재 Thread1 은 resource1에 대한 자원을 얻기 위해 대기중. 그런 와중 thread2가 먼저 resource1을 lock 했고, resource2에 대한 자원을 얻기를 대기.
 
         // TODO#3 Thread-3 가 resource2의 접근 권한을 획득합니다.
         Thread thread3 = new Thread(() -> {
@@ -69,6 +69,12 @@ public class App {
             }
         });
         thread3.setName("Thread-3");
+        //thread3는 resource2를 얻고 lock.
+        // thread-1 -> resource1에 대해 대기중.
+        // thread-2 -> resource1을 lock. resource2에 대해 대기중.
+        // thread-3 -> resource2를 lock.
+        // t-3가 resource2를 lock ==> t-2는 resource2에 대해 계속 대기.(resource1에 대한 lock을 풀지 않음), 따라서 t-1은 계속 대기.
+        // t-1 은 resource1에 대해 계속 대기, t2는 resource2에 대해 계속 대기 -> Deadlock(hold and wait)
 
         try {
             thread3.start();
