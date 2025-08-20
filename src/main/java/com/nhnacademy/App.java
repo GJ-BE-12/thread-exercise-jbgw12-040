@@ -57,8 +57,10 @@ public class App {
             }
         });
         thread2.setName("Thread-2");
+        //t-1 은 resource2 에 대한 lock을 얻고 resource1에 대한 lock을 얻기를 기다리는 중.
+        //t-2 는 resource1 에 대한 lock을 얻은 상태이고 resource2에 대한 lock을 얻기를 기다리는 중.
 
-
+        // 각 스레드가 서로 점유하기를 원하는 자원을 각 스레드가 지니고 있고, 각 스레드가 자원을 양보해주기를 서로 기다리는 상태가 (circular-wait)
         thread1.start();
         thread2.start();
     }
