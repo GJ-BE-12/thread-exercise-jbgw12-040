@@ -40,6 +40,4 @@ public class App
         threadB.start();
     }
 
-
-
 }
